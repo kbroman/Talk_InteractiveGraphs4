@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+@import url(CSS/stack.css);
+@import url(CSS/d3-tip.css);
+@import url(CSS/figures.css);
+@import url(CSS/kbroman_talk.css);
+@import url(CSS/corr_w_scatter.css);
+@import url(CSS/panelutil.css);
+</style>
+
+<script charset="utf-8" type="text/javascript" src="JS/d3.min.js"></script>
+<script type="text/javascript" src="JS/d3.tip.js"></script>
+<script type="text/javascript" src="JS/slide_transition.js"></script>
+
+
+<title>Interactive graphics for high-dimensional genetic data</title>
+</head>
+<body class="overview">
+
+
+
+<section class="titlepage">
+<h3 style="margin-top:-10px;" class="highlight">Interactive graphics
+for high-dimensional genetic data</h3>
+
+<h4><a href="http://kbroman.org">Karl Broman</a></h4>
+<p class="nopadding">Biostatistics &amp; Medical Informatics, University of Wisconsin
+&ndash; Madison</p>
+
+<p class="nopadding"><code>
+<a href="http://kbroman.org" class="gray">kbroman.org</a><br>
+<a href="https://github.com/kbroman" class="gray">github.com/kbroman</a><br>
+<a href="https://twitter.com/kwbroman" class="gray">@kwbroman</a>
+</code></p>
+
+<p class="nopadding"><font class="gray">slides</a>: <code><a href="http://www.biostat.wisc.edu/~kbroman/presentations/InteractiveGraphs4">bit.ly/Bro2014-11</a></code></font></p>
+
+<img style="position:fixed;bottom: 30px; right:40px; z-index: -1;" width="150px" src="Figs/cc-zero.png" />
+
+
+
+<aside>
+These are slides for a seminar I gave at Harvard
+Biostatistics, 6 Nov 2014.<br><br>
+
+Click on the link at the top-right to remove these
+notes.<br><br>
+
+These slides were tested for Chrome on a Mac and might look terrible
+in some browsers.
+</aside>
+
+</section>
+
+
+
+<section>
+<h3 class="abscenter">Why aren&rsquo;t all of our graphs
+<font id="flash" class="highlight">interactive</font>?</h3>
+<aside>
+Statisticians (and computational biologists) produce a lot of graphs,
+but they are almost exclusively static graphs. The value of
+interactive graphics has long been understood, but they&rsquo;re still
+not routine.<br><br>
+
+They should be.<br><br>
+
+(The word &ldquo;interactive&rdquo; here is interactive. Click on it
+to toggle among plain, glowing, and flashing. This is a joke.)
+
+</aside> <p class="pg">2</p></section>
+
+
+
+<section>
+<h3>1994</h3>
+<div id="density_estimate" class="chart"></div>
+
+<div style="font-size:28px;width:420px;align:center;margin-left:350px;margin-top:15px">
+  <div style="float:left;" id="bandwidth">Bandwidth = 1.00</div>
+  <div id="bgrect" style="float:right;width:135px;">
+     <input type="range" min="-2" max="1" step = "0.05" value="0"></div>
+</div>
+<script src="JS/density.js"></script>
+<script src="JS/plotframe.js"></script>
+
+<p class="codelink">
+<a href="Coffee/density.coffee" class="gray">code</a> |
+<a href="Coffee/plotframe.coffee" class="gray">plotframe</a></p>
+
+<aside>
+In graduate school (at UC Berkeley), I took a course on statistical
+computing from <a href="http://www.stat.berkeley.edu/~spector/">Phil
+Spector</a>.  One of the projects was to use <a
+href="http://homepage.cs.uiowa.edu/~luke/xls/xlispstat/">XLisp-Stat</a>
+to create an interactive plot of a density estimate, with a slider for
+bandwidth.<br><br>
+
+Why didn&rsquo;t I do anything like this in the
+subsequent 15 years?  Rather than make a bunch of static plots to find
+a good bandwidth, you can play around with the one interactive
+plot.<br><br>
+
+Of course, this isn&rsquo;t XLisp-Stat, but you get the idea of what we were
+doing.
+</aside>
+
+<p class="pg">3</p></section>
+
+
+
+<section>
+<h3>1987</h3>
+
+<img style="position:fixed;bottom: 40px; left:440px; z-index: -1;" height="820px" src="Figs/brushing_scatterplots_1.png" />
+
+<aside>
+Interactive graphics have a long history. Becker and Cleveland
+introduced scatterplot brushing in 1987.
+</aside>
+
+<p class="pg">4</p></section>
+
+
+<section>
+<h3>1987</h3>
+
+<img style="position:fixed;bottom: 100px; right:240px; z-index: -1;" width="800px" src="Figs/brushing_scatterplots_2.png" />
+
+<div style="position:fixed;bottom: 40px;right:180px;font-size:24px"><a
+href="http://www.jstor.org/stable/1269768">Becker &amp; Cleveland (1987)</a></div>
+
+<aside>
+Here&rsquo;s one of the many illustrations from the Becker and Cleveland
+(1987) paper. Select points in the box and they&rsquo;re highlighted elsewhere.
+</aside>
+<p class="pg">4</p></section>
+
+
+<section>
+<h3>1987</h3>
+
+<img style="position:fixed;bottom: 100px; right:240px; z-index: -1;" width="800px" src="Figs/brushing_scatterplots_3.png" />
+
+<div style="position:fixed;bottom: 40px;right:180px;font-size:24px"><a
+href="http://www.jstor.org/stable/1269768">Becker &amp; Cleveland (1987)</a></div>
+
+<aside>
+Here&rsquo;s another illustration from the Becker and Cleveland (1987)
+paper. Select points in the box and they&rsquo;re labeled throughout.
+</aside>
+<p class="pg">4</p></section>
+
+
+<section>
+<h3>1984</h3>
+
+<img style="position:fixed;bottom: 190px; right:240px; z-index: -1;" width="800px" src="Figs/Apple_Macintosh_Desktop.png" />
+
+<div style="position:fixed;bottom: 40px;right:180px;font-size:24px"><a
+href="http://en.wikipedia.org/wiki/Macintosh#mediaviewer/File:Apple_Macintosh_Desktop.png"><code>wikipedia.org</code></a></div>
+
+<aside>
+And recall the introduction of the Mac. Our visual interactions
+with our computers are 30 years old. But with our statistical
+graphics, not so much.
+</aside>
+<p class="pg">5</p></section>
+
+
+<section>
+
+<h3>Why? &nbsp; <font class="heatmap_hide", style="opacity:0;">summary + details</font></h3>
+
+<div id="corr_w_scatter" style="margin-left:-50px;"></div>
+
+<script type="text/javascript" src="JS/corr_w_scatter.js"></script>
+
+<aside>
+Heatmaps of things like correlation matrices can be quite useful, but
+they are often hard to read.  It&rsquo;s nice to be able to read off the
+values by hovering.<br><br>
+
+Even better: to be able to click on a pixel and view the corresponding
+scatterplot.<br><br>
+
+This is a set of genes whose expression values are associated with
+genotype at a common locus. In the scatterplots, the points are colored
+by genotype at that locus.
+</aside>
+
+<p class="codelink">
+<a href="Coffee/corr_w_scatter.coffee" class="gray">code</a> |
+<a href="Data/corr_w_scatter.json" class="gray">data</a></p>
+<p class="pg">6</p></section>
+
+
+<section>
+
+<h3>Inbred mice</h3>
+
+<img style="position:fixed;bottom: 0px; left:0px; z-index: -1;" width="1280px" src="Figs/inbredmice.jpg" />
+
+<aside>
+A brief aside to introduce my own research.<br><br>
+
+I focus on genetics problems, and particularly on mouse genetics.<br><br>
+
+I think these are <a
+href="http://jaxmice.jax.org/strain/000689.html">SWR mice</a>; the
+photo is from <a
+href="http://cals.ncsu.edu/genetics/index.php/people/david-threadgill/">David
+Threadgill</a>.
+</aside>
+
+<p class="pg">7</p></section>
+
+
+
+
+
+
+<section>
+
+<h3>Human vs mouse</h3>
+
+<img style="position:fixed;top: 300px; left:120px; z-index: -1;" height="500px" src="Figs/da-vinci-man.jpg" />
+
+<img style="position:fixed;top: 300px; right:120px; z-index: -1;" height="500px" src="Figs/vitruvian_mouse.jpg" />
+
+<div style="position:fixed;bottom: 120px; right:120px;font-size:24px"><a href="http://www.daviddeen.com"><code>daviddeen.com</code></a></div>
+
+<aside>
+Mice are not humans, but you can learn a great deal about human
+biology and disease from mice.<br><br>
+
+The figure on the right is from <a
+href="http://www.daviddeen.com">David Deen</a>.
+</aside>
+<p class="pg">8</p></section>
+
+
+
+
+
+
+<section>
+
+<h3>Intercross</h3>
+
+<img src="Figs/intercross.png" />
+
+<aside>
+The main problem I tackle is to try to identify genes that underlie
+phenotypic variation.<br><br>
+
+The basic experiment I consider is an experimental cross: we start
+with two inbred strains that differ in the phenotype and perform a
+couple of generations of breeding to mix up the genomes.<br><br>
+
+We gather phenotype data on the progeny, along with genome-wide genotype
+data, and we seek to identify genomic regions for which genotype is
+associated with phenotype. We call such regions quantitative trait
+loci (QTL): genetic loci that influence a quantitative trait.
+</aside>
+<p class="pg">9</p></section>
+
+
+
+
+
+
+<section>
+
+<h3>Genome scan for QTL</h3>
+
+<img src="Figs/lodcurve_insulin.png" />
+
+<aside>
+The simplest analysis is to do a statistical test at each locus in the
+genome, to assess the association between genotype and
+phenotype.<br><br>
+
+We measure the association with a LOD score. LOD scores are log<sub>10</sub>
+likelihood ratios &mdash; a transformation of the F statistic from
+ANOVA. The details aren&rsquo;t
+important. The key is that large LOD scores indicate evidence for an
+association.<br><br>
+
+It is important to account for the scan across the genome. The dashed
+horizontal line is a threshold for statistical significance. If there
+were no association between genotype and phenotype, there&rsquo;d still be a
+5% chance of a LOD score that big <font class="highlight">somewhere</font> in the genome.
+</aside>
+<p class="pg">10</p></section>
+
+
+
+
+
+<section>
+
+<h3>Genome scan for QTL</h3>
+
+<img src="Figs/lodcurve_insulin_with_effects.png" />
+
+<aside>
+Underneath each of these peaks is an association between genotype and
+phenotype: If you group the mice by genotype at that location, you&rsquo;ll
+see a difference in the average phenotype among the groups.<br><br>
+
+The BB, BR, and RR indicate the three different genotypes, as these
+data concern a cross between two strains labeled B and R.
+</aside>
+<p class="pg">10</p></section>
+
+
+
+
+
+
+<section>
+
+<h3>Genome-scale phenotypes</h3>
+
+<img height=700 class="indent" src="Figs/mouse_on_chips.png" />
+
+<aside>
+My data visualizations have been pretty pedestrian. But in the past
+decade, I&rsquo;ve come to be swamped with data, and I&rsquo;m just beginning to
+come to grips with that.<br><br>
+
+This is a picture of a pile of gene expression arrays. More and more,
+we&rsquo;re seeing genome-scale phenotype information. For example, in
+one of my collaborations, we have data on 500 mice, each with gene
+expression microarrays for 6 different tissues.<br><br>
+
+You&rsquo;d think that with such high-dimensional data, we&rsquo;d be
+making a lot more graphs. But there&rsquo;s a tendency actually to
+make <em>fewer</em> graphs, or even <em>no</em> graphs. It&rsquo;s
+hard to look at 500 histograms, so why bother?<br><br>
+
+The photo is from <a
+href="http://www.biochem.wisc.edu/faculty/attie/">Alan Attie</a>.
+</aside>
+<p class="pg">11</p></section>
+
+
+
+
+
+<section>
+
+<h3>Why? &nbsp; <font class="lowlight">summary + details</font></h3>
+
+<div id="manyboxplots">
+</div>
+
+<aside>
+Visualization of large data sets necessarily involves making a
+compressed summary. But with interactive graphs, you can easily
+get back to the underlying details.<br><br>
+
+This is like a set of 500 box plots (for the gene expression values
+from 500 gene expression microarray), but going farther out into the
+tails: the lines connect various quantiles: the
+1, 5, 10, 25, 50, 75, 90, 95, and 99%iles.  <br><br>
+
+Hover over an array above and see the corresponding histogram.  Click
+on an array for the histogram to persist; click again to make it go
+away.<br><br>
+
+The first 120 or so arrays are badly behaved; they all came from a
+common batch that went bad.
+</aside>
+
+<p class="codelink">
+<a href="Coffee/manyboxplots.coffee" class="gray">code</a> |
+<a href="Data/hypo.json" class="gray">data</a></p>
+
+<script type="text/javascript" src="JS/manyboxplots.js"></script>
+<p class="pg">12</p></section>
+
+
+
+
+
+
+
+
+<section>
+<h3>Why? &nbsp; <font class="lowlight">people are busy</font></h3>
+
+<div id="lod_and_effect" class="fig"></div>
+
+<aside>
+We know we should not rely solely on summary statistics (like the LOD
+score), but if it takes an extra step to plot the underlying details,
+we tend not to do it, or at least not so much as we should.<br><br>
+
+I&rsquo;ve come to the conclusion that <em>every</em> graph could be
+improved with interactivity. You at least want tooltips.<br><br>
+
+The curves at the top are the same LOD curves we saw before. The LOD
+score is a measure of association between genotype and phenotype.<br><br>
+
+Click on a chromosome in the top panel to see a detailed view in the
+lower-left panel.  Click on a marker in the lower-left panel to see
+effect estimates and raw data on the right.  Hover over things on the
+right to get some further information.
+</aside>
+
+<p class="codelink">
+<a href="Coffee/lod_and_effect.coffee" class="gray">code</a> |
+<a href="Data/insulinlod.json" class="gray">data</a></p>
+
+<script type="text/javascript" src="JS/lod_and_effect.js"></script>
+<p class="pg">13</p></section>
+
+
+
+
+<section>
+
+<h3>Why? &nbsp; <font class="lowlight">reports to collaborators</font></h3>
+
+<div id="lod_alltimes_fig" style="font-size:20px;margin-left:-50px;"></div>
+
+<aside>
+I write a lot of reports to collaborators, describing my analysis
+results and conclusions.
+It&rsquo;s hard to anticipate all possible questions that a collaborator
+might have. (&ldquo;What gene is that?&rdquo;) And you can only show
+so many pictures. <br><br>
+
+Including interactive graphs in a report allows my collaborators to
+answer a lot of their own questions on their own and to more fully
+explore their own data.
+And a single interactive graph can take the place of thousands of
+static ones.<br><br>
+
+Here we consider a phenotype measured over time, and perform QTL
+analysis with each time point individually, to seek genetic loci that
+affect the response.<br><br>
+
+The top-left plot is a &ldquo;heat map&rdquo; of the LOD scores
+for each time point at each genomic position.  LOD scores are also
+colored to indicate the sign of the QTL effect, with red indicating
+that BB lines have larger phenotype values and blue indicating that AA lines
+have larger phenotype values.  We consider only those (position, time)
+pairs with LOD > 1.<br><br>
+
+When you hover over a point in the top-left plot, the LOD curves for the
+corresponding time are shown below, and the phenotype averages and
+estimated QTL effect (across time) for the corresponding genomic
+position are shown to the right.<br><br>
+
+Click on a point to show pointwise confidence bands on the QTL
+effect (&plusmn; 2 SE).  (We require a mouse click, as otherwise the graph
+was painfully slow to refresh.)
+</aside>
+
+
+<p class="codelink">
+<a href="Coffee/lod_alltimes.coffee" class="gray">code</a> |
+<a href="Data/all_lod.json" class="gray">data</a></p>
+
+<script type="text/javascript" src="JS/lod_alltimes.js"></script>
+
+<p class="pg">14</p></section>
+
+
+
+<section>
+
+<h3>Why? &nbsp; <font class="lowlight">teaching</font></h3>
+
+<div id="lod_onetime_random_fig" style="margin-left:-30px;"></div>
+
+<p class="codelink">
+<a href="Coffee/lod_onetime_random.coffee" class="gray">code</a> |
+<a href="Data/onetime_random.json" class="gray">data</a></p>
+
+
+<script type="text/javascript" src="JS/lod_onetime_random.js"></script>
+
+<aside>
+Interactive graphs are incredibly valuable educational tools.<br><br>
+
+You can only show so many static graphs, and it can be a big step to get
+students to make more, on their own.<br><br>
+
+Interactive graphs can be a big help to build students&rsquo; intution
+and understanding, both as a demonstration, and as a tool that they
+can play with.<br><br>
+
+This is an illustration of permutation test: Click the green button to shuffle
+the phenotypes and re-draw the LOD curves.
+</aside>
+
+<p class="pg">15</p></section>
+
+
+<section>
+
+<h3>Why? &nbsp; <font class="lowlight">teaching</font></h3>
+
+<div id="em_alg" class="qtlcharts" style="margin-left:130px;"></div>
+
+<p class="codelink">
+<a href="Coffee/em_alg.coffee" class="gray">code</a> |
+<a href="Data/em_alg_data.json" class="gray">data</a></p>
+
+
+<script type="text/javascript" src="JS/scatterplot.js"></script>
+<script type="text/javascript" src="JS/panelutil.js"></script>
+<script type="text/javascript" src="JS/em_alg.js"></script>
+
+<aside> Here&rsquo;s another teaching example, illustrating the EM algorithm
+in QTL mapping.<br><br>
+
+It&rsquo;s a plot of phenotype vs conditional genotype probabilities at each
+iteration of the EM algorithm. Each point is an individual; pink line
+segments are at the current estimated averages.<br><br>
+
+Click on &ldquo;Next&rdquo; to go to next iteration and &rdquo;Back&ldquo; to go back. Hover
+over points to see the prior QTL genotype probabilities; hover over
+line segments to see estimated averages.
+</aside>
+
+<p class="pg">16</p></section>
+
+
+<section>
+<h3>Why not?</h3>
+
+<ul class=tight style="margin-right:100px;margin-top:80px;">
+  <li>We never learned how</font></li>
+  <li>It&rsquo;s a hassle</font></li>
+  <li>No consistent platform</font></li>
+  <li>Journal articles are static</font></li>
+      <ul class="nodash" style="margin-left:0px;"><li>
+          <font class="lowlight"><font class="small">(and what else matters?)</font></font>
+      </li></ul>
+  <li>Most statisticians are still creating terrible static plots</font></li>
+       <ul class="nodash" style="margin-left:0px;"><li>
+          <font class="lowlight"><font class="small">(even worse, obnoxious tables)</font></font>
+       </li></ul>
+</ul>
+
+<aside>
+Back to the original question: Why aren&rsquo;t all of our graphs
+interactive?<br><br>
+
+In part, it's because we&rsquo;ve not learned how. And it does remain
+somewhat difficult.  And there have been too many options, most of
+them incompletely developed.<br><br>
+
+Also, since journal articles are static, there's not as much incentive
+to develop interactive graphics tools.<br><br>
+
+And then most statisticians are still putting little care into
+visualizations, at all.
+</aside>
+
+<p class="pg">17</p></section>
+
+<section>
+<h3>Why not?</h3>
+
+<ul class=tight style="margin-right:100px;margin-top:80px;">
+  <li>We never learned how</font></li>
+  <li>It&rsquo;s a hassle</font></li>
+  <li>No consistent platform</font></li>
+  <li>Journal articles are static</font></li>
+      <ul class="nodash" style="margin-left:0px;"><li>
+          <font class="lowlight"><font class="small">(and what else matters?)</font></font>
+      </li></ul>
+  <li>Most statisticians are still creating <font class="glow">terrible</font> static plots</font></li>
+       <ul class="nodash" style="margin-left:0px;"><li>
+       <font class="lowlight"><font class="small">(even worse, <font class="glow">obnoxious</font> tables)</font></font>
+       </li></ul>
+</ul>
+
+<aside>
+I mean it!  Lots of statisticians just create crappy tables, because
+they&rsquo;re lazy and don&rsquo;t care.
+</aside>
+
+<p class="pg">17</p></section>
+
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.901223">
+        <img width=800 src="Figs/jasa1_jiang_table_3.png"/>
+    </a></div>
+
+<aside>
+This is from the Oct, 2014, issue of the Journal of the American
+Statistical Association. Flip through the issue, and you&rsquo;ll see lots
+of huge tables like this.
+</aside>
+<p class="pg">18</p></section>
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.904789">
+        <img width=800 src="Figs/jasa2_thall_table_7.png"/>
+    </a></div>
+
+<aside>
+Another huge table.
+</aside>
+<p class="pg">18</p></section>
+
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.881741">
+        <img width=800 src="Figs/jasa3_hao_tab_6.png"/>
+    </a></div>
+
+<aside>
+And yet another.
+</aside>
+<p class="pg">18</p></section>
+
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.881741">
+        <img width=700 src="Figs/jasa4_hao_fig1.png"/>
+    </a></div>
+
+<aside>
+There are figures. They don&rsquo;t always seem to be very carefully designed.
+</aside>
+<p class="pg">18</p></section>
+
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart" style="margin-top:130px;">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.889022">
+        <img width=800 src="Figs/jasa5_aue_fig3.png"/>
+    </a></div>
+
+<aside>
+This one&rsquo;s not so bad, but why can&rsquo;t JASA get the aspect ratio right?
+I hate it when the fonts are distorted.
+</aside>
+<p class="pg">18</p></section>
+
+
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.899234">
+        <img width=700 src="Figs/jasa7_wheeler_fig1.png"/>
+    </a></div>
+
+<aside>
+Really, there are some quite nice figures. It does seem like things
+have gotten better.
+</aside>
+<p class="pg">18</p></section>
+
+
+<section nopadding>
+<h3>JASA <a style="font-size:38px;" href="http://www.tandfonline.com/toc/uasa20/109/507">Oct, 2014</a></h3>
+
+<div class="chart">
+    <a href="http://www.tandfonline.com/doi/full/10.1080/01621459.2014.914439">
+        <img width=800 src="Figs/jasa8_herbei_fig3.png"/>
+    </a></div>
+
+<aside>
+I like this one, too.
+</aside>
+<p class="pg">18</p></section>
+
+
+<section>
+<h3>An alternative to tables</h3>
+
+<div class="chart"><img width=650 src="Figs/carr_fig.png"></div>
+
+<p class="reference">
+Carr & Pickle (2010) <a
+href="http://www.amazon.com/exec/obidos/ASIN/142007573X/7210-20"><i>Visualizing
+data patterns with Micromaps</i></a>.</p>
+
+<aside><a href="http://statistics.gmu.edu/people_pages/carr.html">Dan
+Carr</a> is brilliant.</aside>
+
+<p class="pg">19</p></section>
+
+
+
+<section nopadding>
+<h3><a href="http://d3js.org">D3</a> is awesome!</h3>
+
+<div id="learnd3" class="medtop">
+<p>You <font class="darkgray">just</font> need to learn html, css, svg, and javascript.</p>
+<p id="dotenter" style="opacity:0;">And don&rsquo;t forget <code>.enter()</code></p>
+</div>
+
+<div id="collision" style="position:fixed;top:-10px;left:-50px;width:1280px;height:960px;">
+</div>
+
+<div style="position:fixed;bottom:10px;left:10px;">
+<code style="font-size:28px;"><a href="http://mbostock.github.io/d3/talk/20111018/collision.html">http://mbostock.github.io/d3/talk/20111018/collision.html</a></code></div>
+
+<aside>
+I&rsquo;m using <a href="http://d3js.org">D3</a>, a javascript
+library for data visualization.  (D3 stands for &ldquo;data-driven
+documents.&rdquo;)<br><br>
+
+This is one of the images that convinced me that I wanted to learn D3.
+There are lots of additional examples at the <a
+href="https://github.com/mbostock/d3/wiki/Gallery">D3
+gallery</a>.<br><br>
+
+There&rsquo;s a ton to learn, and it&rsquo;s rather forbidding (and much of it is
+dull).<br><br>
+
+My most common mistake is to forget to include <code>.enter()</code>.
+No error is given, but nothing shows up in the plot.
+</aside>
+<p class="pg">20</p></section>
+<script type="text/javascript" src="JS/collision.js"></script>
+
+
+
+
+
+
+<section>
+<h3><a href="http://jsfiddle.net">JSFiddle</a> is awesome!</h3>
+
+<a href="http://jsfiddle.net/kbroman/v4qhh/5">
+    <img height=700 style="position:fixed;bottom:50px;left:100px;" src="Figs/jsfiddle.png">
+</a>
+
+<aside>
+D3 can be forbidding, but just start making stuff. It&rsquo;s fun, and
+eventually it&rsquo;s productive.<br><br>
+
+Learn to use your browser&rsquo;s developer tools. When something goes
+wrong, typically you just get a blank screen. The developer tools show
+the error messages, and you can test things on-the-fly.<br><br>
+
+<a href="http://jsfiddle.net">jsfiddle</a> is a huge help for learning
+javascript and D3. There are separate boxes for html, css, javascript,
+and the result.
+</aside>
+<p class="pg">21</p></section>
+
+
+
+
+
+<section>
+<h3><a href="http://coffeescript.org">Coffeescript</a> is awesome!</h3>
+
+<div id="coffee" class="medtop">
+<p><code>blob.attr("x", <font class="highlight">(d) -> d.x</font>)</code><br><br>
+<code>height = options<font class="highlight">?.</font>height ? 500</code>
+</p>
+</div>
+
+<aside>
+(I think maybe I&rsquo;ve seen the <a
+href="http://www.lego.com/en-us/movie">Lego Movie</a> too many
+times.)<br><br>
+
+I&rsquo;m using <a href="http://coffescript.org">CoffeeScript</a>
+rather than javascript. It gets translated to javascript, and
+it&rsquo;s a much nicer language.<br><br>
+
+Particularly nice are the light-weight anonymous
+functions. You&rsquo;ll be writing <em>a lot</em> of anonymous
+functions in D3.<br><br>
+
+Also, there&rsquo;s a simple syntax for handling <code>null</code>
+values, for things like options.
+</aside>
+<p class="pg">22</p></section>
+
+
+<section>
+<h3><a href="http://coffeescript.org">Coffeescript</a> is awesome!</h3>
+
+<div id="coffee" class="medtop">
+<p><code>blob.attr("x", <font class="highlight">(d) -> d.x</font>)</code><br><br>
+<code>height = options<font class="highlight">?.</font>height ? 500</code>
+</p>
+</div>
+
+<a href="http://jsfiddle.net/kbroman/cfscr/94">
+    <img height=600 style="position:fixed;bottom:10px;left:200px;" src="Figs/jsfiddle_coffee.png">
+</a>
+
+<aside>
+And you can use <a href="http://jsfiddle.net">jsfiddle</a> with
+CoffeeScript.
+</aside>
+<p class="pg">22</p></section>
+
+
+
+
+<section>
+<h3>Other options</h3>
+
+<ul class=tight style="margin-top:-25px;">
+  <li><code>locator()</code> and <code>identify()</code></li>
+  <li><a href="http://ggobi.org">ggobi</a> and <a href="https://github.com/ggobi/cranvas/wiki">cranvas</a></li>
+  <li><a href="http://rosuda.org/software/Mondrian/">Mondrian</a></li>
+  <li><a href="http://4dpiecharts.com/2010/10/06/creating-guis-in-r-with-gwidgets/">gWidgets</a></li>
+  <li><a href="http://www.stats.gla.ac.uk/~adrian/rpanel/">rpanel</a></li>
+  <li><a href="http://rforge.net/Acinonyx/">Acinonyx</a> (aka iPlots eXtreme)</li>
+  <li><a href="http://r-forge.r-project.org/projects/gridsvg/">gridSVG</a></li>
+  <li><a href="http://rgl.neoscientists.org">RGL</a></li>
+  <li><a href="http://code.google.com/p/google-motion-charts-with-r/">googleVis</a></li>
+  <li><a href="http://rcharts.io/">rCharts</a></li>
+  <li><a href="http://rstudio.com/"><font class="highlight">RStudio</font></a>&rsquo;s
+  <a href="http://www.rstudio.com/shiny/">Shiny</a>, and <a href="http://ggvis.rstudio.com/">ggvis</a></li>
+</ul>
+
+<aside>
+  There are lots of other options; some of these are of only
+  historical interest.<br><br>
+
+  Most exciting are the tools being developed at <a href="http://rstudio.com">RStudio</a>.
+  In particular, <a href="http://had.co.nz">Hadley Wickham</a> (developer of ggplot2) is
+  working on interactive graphics and big data. I&rsquo;m hoping he&rsquo;ll
+  develop a grammar of interactive graphics.
+</aside>
+
+<p class="pg">23</p></section>
+
+<section>
+<h3>Trade-offs</h3>
+
+<p align="center" style="margin-top:200px;font-size: 48px;"> <a href="http://code.google.com/p/google-motion-charts-with-r/">Easy</a> <font
+  class="gray">or <a href="http://d3js.org" class="highlight">flexible</a>?</font>
+
+
+<aside>You have to choose between easy or flexible; you can&rsquo;t have
+  both.  I&rsquo;m going for flexible.</aside>
+
+<p class="pg">24</p></section>
+
+
+
+
+
+
+
+
+
+<section nopadding>
+
+<h3 style="margin-top:10px;margin-left:-20px;">Interactive eQTL plot</h3>
+
+<div id="cistrans" class="fig" style="margin-top:-80px;"></div>
+
+<aside>
+Here&rsquo;s my most fancy plot. But when I showed this to my
+collaborator, his first question was, &ldquo;Where&rsquo;s my favorite
+gene?&rdquo; I needed to add a search box. <em>Moral</em>: These tools
+are not just for playing around; they need to address the scientific
+questions.<br><br>
+
+The top-left image shows inferred eQTL (sites in genome where genotype
+is associated with the expression of some gene).  The y-axis
+corresponds to the genomic location of probes on a gene expression
+array.  The x-axis corresponds to marker positions.  Dots indicate
+that the genotypes at a particular marker are associated with the
+expression of a particular probe.<br><br>
+
+Hover over a point in the top-left to see all eQTL for a given probe.
+Click on a point to see the LOD curves across the genome for that
+probe: the association between that probe&rsquo;s expression and genotype at
+each position in the genome.<br><br>
+
+Click on a marker in the lower LOD curve plot to see the corresponding
+phenotype-vs-genotype plot in the top-right.
+</aside>
+
+<p class="codelink">
+<a href="Coffee/cistrans.coffee" class="gray">code</a></p>
+
+<script type="text/javascript" src="JS/cistrans.js"></script>
+<p class="pg">25</p></section>
+
+
+
+<section>
+<h3>R/qtlcharts &nbsp; <a class="lowlight" href="http://kbroman.org/qtlcharts">kbroman.org/qtlcharts</a></h3>
+
+
+<table cellpadding=25 style="margin-top:50px;">
+  <tr><td valign="top"><a href="http://kbroman.org/qtlcharts/example/iplotScanone.html">
+               <img src="Figs/iplotScanone.png" title="iplotScanone" width=325/></a></td>
+      <td valign="top"><a href="http://kbroman.org/qtlcharts/example/iplotCorr.html">
+               <img src="Figs/iplotCorr.png" title="iplotCorr" width=325/></a></td>
+      <td valign="top"><a href="http://kbroman.org/qtlcharts/example/iplotMScanone.html">
+               <img src="Figs/iplotMScanone.png" title="iplotMScanone" width=325/></a></td>
+  </tr>
+  <tr><td valign="top"><a href="http://kbroman.org/qtlcharts/example/iplotCurves.html">
+               <img src="Figs/iplotCurves.png" title="iplotCurves" width=325/></a></td>
+      <td valign="top"><a href="http://kbroman.org/qtlcharts/example/iheatmap.html">
+               <img src="Figs/iheatmap.png" title="iheatmap" width=325/></a></td>
+      <td valign="top"><a href="http://kbroman.org/qtlcharts/example/iboxplot.html">
+               <img src="Figs/iboxplot.png" title="iboxplot" width=325/></a></td>
+  </tr>
+</table>
+
+
+<aside>
+I want to be able to generate interactive graphs rapidly: for
+my own exploratory data analysis, and for my many collaborators.<br><br>
+
+My tendency is to write a script with a bunch of code for a specific chart
+with specific data.  I need to fight that and write reusable functions.<br><br>
+
+And I need a system for generating interactive charts, so that others
+(including myself a few months from now) can make use of what I&rsquo;ve
+built.<br><br>
+
+I&rsquo;m writing an R package, <a
+href="http://kbroman.org/qtlcharts">R/qtlcharts</a> for
+interactive graphs for QTL mapping data, as a companion to my <a
+href="http://www.rqtl.org">R/qtl</a> package. It writes html
+(including the data, in <a href="http://www.json.org/">JSON</a>
+format, and links to the javascript code) to a file and then opens it
+in a browser. For small-to-medium-scale charts, this is fast and
+effective.
+</aside>
+<p class="pg">26</p></section>
+
+
+
+<section>
+<h3>R/qtlcharts &nbsp; <font class="lowlight">panels</font></h3>
+
+<table cellpadding=25 style="margin-top:100px;">
+  <tr><td valign="top"><a href="http://kbroman.org/d3panels/assets/test/dotchart">
+               <img src="Figs/dotchart.png" title="dotchart" width=225/></a></td>
+      <td valign="top"><a href="http://kbroman.org/d3panels/assets/test/cichart">
+               <img src="Figs/cichart.png" title="cichart" width=225/></a></td>
+      <td valign="top"><a href="http://kbroman.org/d3panels/assets/test/scatterplot">
+               <img src="Figs/scatterplot.png" title="scatterplot" width=225/></a></td>
+      <td valign="top"><a href="http://kbroman.org/d3panels/assets/test/heatmap">
+               <img src="Figs/heatmap.png" title="heatmap" width=225/></a></td>
+  </tr>
+  <tr><td valign="top"><a href="http://kbroman.org/d3panels/assets/test/lodheatmap">
+               <img src="Figs/lodheatmap.png" title="lodheatmap" width=225/></a></td>
+      <td valign="top"><a href="http://kbroman.org/d3panels/assets/test/lodchart">
+               <img src="Figs/lodchart.png" title="lodchart" width=225/></a></td>
+      <td valign="top"><a href="http://kbroman.org/d3panels/assets/test/curvechart">
+               <img src="Figs/curvechart.png" title="curvechart" width=225/></a></td>
+      <td valign="top"><a href="http://kbroman.org/d3panels/assets/test/mapchart">
+               <img src="Figs/mapchart.png" title="mapchart" width=225/></a></td>
+  </tr>
+</table>
+
+<aside>
+The core of <a
+href="http://kbroman.org/qtlcharts">R/qtlcharts</a> is a set of
+functions for generating specific panels (like scatterplots, heatmaps,
+and so forth).<br><br>
+
+There are also a set of functions for generating specific multi-panel
+charts that combine several of the basic panels and define the
+interactions that glue them together.
+</aside>
+<p class="pg">27</p></section>
+
+
+
+
+<section>
+<h3>Summary</h3>
+
+<ul class="tight">
+  <li><font class="highlight">Interactive</font> graphics
+  require effort, but they</li>
+
+      <ul class="lowlight">
+        <li>Facilitate exploration</li>
+        <li>Are great collaborative tools</li>
+        <li>Enable summaries with access to the details</li>
+        <li>Are great for teaching</li>
+      </ul>
+
+  <li>Visualizations must be <font
+  class="highlight">tailored</font> to the data and
+  questions</li>
+
+  <li><a href="http://d3js.org" class="highlight">D3</a> is rather low level, but it</li>
+      <ul class="lowlight">
+        <li>Is totally flexible</li>
+        <li>Provides hours of enjoyment</li>
+        <li>Can provide other hours of frustration</li>
+      </ul>
+
+  <li><a href="http://rstudio.com">RStudio</a>&rsquo;s <a
+  href="http://shiny.rstudio.com">Shiny</a> and <a
+  href="http://ggvis.rstudio.com">ggvis</a> are also really exciting.</li>
+
+  <li>Write modular, reusable tools rather than scripts</li>
+
+  <li><a href="http://kbroman.org/qtlcharts" class="hilight">R/qtlcharts</a>,
+  an R package for interactive graphs for QTL data</li>
+
+</ul>
+
+<aside>
+It&rsquo;s always good to have a summary slide with your key points.
+</aside>
+<p class="pg">28</p></section>
+
+
+
+
+
+
+<section>
+<h3>Acknowledgments<font class="lowlight">: Data</font></h3>
+
+<div style="margin-left:120px;font-size:28px;">
+
+<table cellspacing=25>
+  <tr valign="top">
+     <td class="lowlight">Alan Attie<br>Mark Keller</td>
+     <td width=10></td>
+     <td>Biochemistry, UW&ndash;Madison</td>
+     </tr>
+
+  <tr valign="top">
+     <td class="lowlight">Brian Yandell</td>
+     <td></td>
+     <td>Statistics and Horticulture, UW&ndash;Madison</td>
+     </tr>
+
+  <tr valign="top">
+     <td class="lowlight">Christina Kendziorski<br>Aimee Teo Broman</td>
+     <td></td>
+     <td>Biostatistics & Medical Informatics, UW&ndash;Madison</td>
+     </tr>
+
+  <tr valign="top">
+     <td class="lowlight">Eric Schadt
+     <td></td>
+     <td>Mount Sinai</td>
+     </tr>
+
+  <tr valign="top">
+     <td class="lowlight">Danielle Greenawalt<br>Amit Kulkarni</td>
+     <td></td>
+     <td>Merck & Co., Inc.</td>
+     </tr>
+
+  <tr height=30><td></td></tr>
+
+  <tr valign="top">
+     <td class="lowlight">Edgar Spalding<br>Candace Moore<br>Logan Johnson</td>
+     <td></td>
+     <td>Botany, UW-Madison</td>
+     </tr>
+</table>
+</div>
+
+<aside>
+Many people are involved in the studies that led to this work.
+</aside>
+<p class="pg">29</p></section>
+
+
+
+
+<section>
+<h3>Acknowledgments<font class="lowlight">: Code</font></h3>
+
+<div class="indent">
+  <p><a href="http://d3js.org" class="highlight">D3</a> and <a href="https://github.com/mbostock/stack" class="highlight">stack.js</a> by <a href="http://bost.ocks.org/mike" rel="author">Mike Bostock</a>
+
+  <p><a href="http://alignedleft.com/tutorials/d3"
+  class="highlight">D3 tutorials</a> by <a href="http://alignedleft.com">Scott Murray</a>
+
+  <p><a href="http://coffeescript.org" class="highlight">CoffeeScript</a> by <a
+  href="https://github.com/jashkenas">Jeremy Ashkenas</a>
+
+  <p><a href="http://eloquentjavascript.net"
+  class="highlight"><i>Eloquent JavaScript</i></a> by <a href="http://marijnhaverbeke.nl">Marijn Haverbeke</a>
+
+  <p><a href="http://pragprog.com/book/tbcoffee/coffeescript"
+  class="highlight"><i>CoffeeScript</i> book</a> by <a href="http://trevorburnham.com">Trevor Burnham</a>
+
+  <p><a href="https://github.com/Caged/d3-tip" class="highlight">d3-tip</a> by <a href="http://labratrevenge.com">Justin Palmer</a>
+</div>
+
+<aside>
+The interactive examples
+were produced with the <a href="http://d3js.org">D3</a>
+library (written in JavaScript).<br><br>
+
+I wrote the code in CoffeeScript,
+which is translated to JavaScript but is a better-designed
+language.<br><br>
+
+<a
+href="http://eloquentjavascript.net"><i>Eloquent JavaScript</i></a> is
+a great free book.  The <a
+href="http://pragprog.com/book/tbcoffee/coffeescript"><i>CoffeeScript</i></a>
+book is not free but is also great; you need to learn at least a bit of
+JavaScript first.<br><br>
+
+<a href="http://alignedleft.com/tutorials/d3">Scott
+Murray&rsquo;s D3 tutorials</a> are superb and are a great place to start
+for learning D3; he&rsquo;s since written <a
+href="http://www.amazon.com/exec/obidos/ASIN/1449339735/7210-20">a
+book</a>.<br><br>
+
+These slides are in html, using <a
+href="https://github.com/mbostock/stack">stack.js</a>.  I used <a
+href="http://github.com/kbroman/d3-tip">an old (and somewhat modified) version</a> of <a
+href="http://github.com/Caged/d3-tip">d3-tip</a> for tool tips.
+</aside>
+<p class="pg">30</p></section>
+
+
+
+
+
+
+<section>
+
+<div class="hugetop">
+<p class="large"><font class="gray">slides</a>: &nbsp;
+<code><a href="http://www.biostat.wisc.edu/~kbroman/presentations/InteractiveGraphs4">bit.ly/Bro2014-11</a></code>
+&nbsp; <img style="vertical-align:middle;" width="150px" src="Figs/cc-zero.png" /></p>
+
+
+<p class="large"><code>
+<a href="http://kbroman.org" class="gray">kbroman.org</a><br>
+</code></p>
+
+<p class="large"><code>
+<a href="https://github.com/kbroman" class="gray">github.com/kbroman</a><br>
+</code></p>
+
+<p class="large"><code>
+<a href="https://twitter.com/kwbroman" class="gray">@kwbroman</a>
+</code></p>
+
+<p class="large"><code>
+<a href="http://kbroman.org/qtlcharts" class="gray">kbroman.org/qtlcharts</a>
+</code></p>
+
+</div>
+
+<aside>
+This is where to find me.<br><br>
+
+In particular, you can find all of my papers, talks, and software.
+</aside>
+<p class="pg">31</p></section>
+
+
+
+<script type="text/javascript" src="JS/flash_text.js"></script>
+<script type="text/javascript" src="JS/stack.v0.js"></script>
+<script type="text/javascript" src="JS/handle_stickies.js"></script>
+</body>
+</html>
